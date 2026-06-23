@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet Cake Confeitaria | Arte em Forma de Sabor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Cursor personalizado -->
+    <div class="custom-cursor"></div>
+
+    <!-- Glowing Orbs -->
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-candy-cane"></i>
+                <span>Sweet Cake</span>
+            </div>
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#about">História</a></li>
+                    <li><a href="#products">Cardápio</a></li>
+                    <li><a href="#promotions">Promoções</a></li>
+                    <li><a href="#testimonials">Depoimentos</a></li>
+                    <li><a href="#mvv">Missão/VV</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#location">Localização</a></li>
+                    <li><a href="#contact">Contato</a></li>
+                    <li><a href="#career">Trabalhe Conosco</a></li>
+                </ul>
+            </nav>
+            <div class="cart-icon" id="cartIcon">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+            <div class="mobile-menu-icon">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Modal do Carrinho -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-modal-content">
+            <div class="cart-header">
+                <h3><i class="fas fa-shopping-cart"></i> Seu Carrinho</h3>
+                <span class="close-cart" id="closeCart">&times;</span>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <p class="empty-cart">Seu carrinho está vazio 🍰</p>
+            </div>
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">R$ 0,00</span>
+            </div>
+            <div class="payment-methods" id="paymentMethods" style="display: none;">
+                <h4><i class="fas fa-credit-card"></i> Forma de Pagamento</h4>
+                <div class="payment-options">
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="pix">
+                        <i class="fab fa-pix" style="font-size: 1.2rem;"></i> PIX
+                        <span class="discount-badge">10% OFF</span>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="card">
+                        <i class="fas fa-credit-card"></i> Cartão (Crédito/Débito)
+                        <span class="discount-badge" id="installmentInfo">À vista</span>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="cash">
+                        <i class="fas fa-money-bill-wave"></i> Dinheiro
+                        <span class="discount-badge">5% OFF</span>
+                    </label>
+                </div>
+            </div>
+            <button class="btn-checkout" id="checkoutBtn">Finalizar Compra</button>
+        </div>
+    </div>
+
+    <!-- Carta de Agradecimento -->
+    <div class="thankyou-letter" id="thankyouLetter">
+        <div class="letter-content">
+            <div class="letter-header">
+                <i class="fas fa-envelope-open-text"></i>
+                <h3>Pedido Realizado!</h3>
+            </div>
+            <div class="letter-body">
+                <p>Querido(a) cliente,</p>
+                <p>✨ <strong>Muito obrigado(a)</strong> por escolher a <strong>Sweet Cake Confeitaria</strong>! ✨</p>
+                <p>Seu pedido foi recebido com muito carinho e já está sendo preparado com os melhores ingredientes e todo o amor que você merece.</p>
+                <p>Em breve, nosso delivery levará até você uma explosão de sabores e felicidade! 🍰</p>
+                <div id="paymentInfo" class="payment-info-box"></div>
+                <p class="letter-signature">Com açúcar e afeto,<br><span>Equipe Sweet Cake</span></p>
+            </div>
+            <button class="close-letter" onclick="fecharCartaAgradecimento()">Continuar Comprando ❤️</button>
+        </div>
+    </div>
+
+    <!-- Hero Section com Carrossel -->
+    <section id="home" class="hero">
+        <div class="hero-carousel" id="heroCarousel">
+            <div class="carousel-slide active" style="background-image: url('https://images.unsplash.com/photo-1587080413959-06b859fb107d?w=1920&auto=format&fit=crop');"></div>
+            <div class="carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1604328707426-2daa490cc8cb?w=1920&auto=format&fit=crop');"></div>
+            <div class="carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1920&auto=format&fit=crop');"></div>
+            <div class="carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=1920&auto=format&fit=crop');"></div>
+            <div class="carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1523292562811-8fa7962a78c4?w=1920&auto=format&fit=crop');"></div>
+        </div>
+        <div class="carousel-overlay"></div>
+        <div class="hero-particles" id="heroParticles"></div>
+        <div class="hero-content">
+            <div class="hero-badge animate-float">
+                <i class="fas fa-heart" style="color: #7AB2D3;"></i> Feito com amor
+            </div>
+            <h1 class="glow-text">Sweet Cake</h1>
+            <p class="hero-tagline">UM TOQUE DE DOÇURA <br> EM CADA FATIA</p>
+            <div class="hero-buttons">
+                <a href="#products" class="btn-primary">Explorar Cardápio <i class="fas fa-arrow-right"></i></a>
+                <a href="#promotions" class="btn-outline">Ofertas Especiais <i class="fas fa-tag"></i></a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Role para descobrir</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Sobre a Empresa -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text">
+                    <span class="badge"><i class="fas fa-birthday-cake"></i> Desde 2023</span>
+                    <h2>Onde cada doce <span class="highlight">vira memória</span></h2>
+                    <p>Fundada em <strong>15 de junho de 2023</strong>, a <strong class="brand-name">Sweet Cake Confeitaria</strong> nasceu do sonho de transformar ingredientes simples em momentos inesquecíveis. Nossa confeitaria é um refúgio de sabores, onde cada bolo, doce ou sobremesa é preparado com uma pitada de magia.</p>
+                    <p>Mais do que uma confeitaria, somos uma experiência. Trabalhamos com técnicas artesanais e um toque contemporâneo para surpreender seu paladar.</p>
+                    <div class="about-stats" id="aboutStats">
+                        <div class="stat-item" data-stat="sabores"><i class="fas fa-secret"></i> <span>🍰 +50 Sabores</span></div>
+                        <div class="stat-item" data-stat="avaliacao"><i class="fas fa-smile"></i> <span>⭐ 4.9 Avaliação</span></div>
+                        <div class="stat-item" data-stat="amor"><i class="fas fa-heart" style="color: #7AB2D3;"></i> <span>❤️ 100% Amor</span></div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div class="image-floating">
+                        <img src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&h=500&q=80" alt="Bolos decorados" style="max-width: 85%; margin: 0 auto; display: block; border-radius: 30px;">
+                        <div class="floating-card card1">✨ Arte em Detalhe</div>
+                        <div class="floating-card card2">🍰 50+ Sabores</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Produtos -->
+    <section id="products" class="products">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nossas <span class="highlight">Delícias</span></h2>
+                <p>Escolha sua tentação favorita</p>
+            </div>
+            
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">🍰 Todos</button>
+                <button class="filter-btn" data-filter="cake">🎂 Bolos</button>
+                <button class="filter-btn" data-filter="sweet">🍬 Doces</button>
+                <button class="filter-btn" data-filter="dessert">🍮 Sobremesas</button>
+            </div>
+
+            <div class="products-grid" id="products-grid"></div>
+        </div>
+    </section>
+
+    <!-- Promoções Especiais -->
+    <section id="promotions" class="promotions">
+        <div class="container">
+            <div class="section-header">
+                <h2>Ofertas <span class="highlight">Especiais</span></h2>
+                <p>Descontos imperdíveis para você</p>
+            </div>
+            <div class="promotions-grid">
+                <div class="promo-card" data-filter="cake">
+                    <div class="promo-badge">-20%</div>
+                    <i class="fas fa-gift"></i>
+                    <h3>Combo Aniversário</h3>
+                    <p>Bolo + 24 brigadeiros + decoração personalizada</p>
+                    <span class="old-price">R$ 189,90</span>
+                    <span class="promo-price">R$ 151,90</span>
+                    <button class="btn-promo" data-filter="cake">🎂 Ver Bolos</button>
+                </div>
+                <div class="promo-card" data-filter="dessert">
+                    <div class="promo-badge">-15%</div>
+                    <i class="fas fa-mug-hot"></i>
+                    <h3>Café da Tarde</h3>
+                    <p>Bolo fatiado + café especial + sobremesa</p>
+                    <span class="old-price">R$ 49,90</span>
+                    <span class="promo-price">R$ 42,40</span>
+                    <button class="btn-promo" data-filter="dessert">🍮 Ver Sobremesas</button>
+                </div>
+                <div class="promo-card" data-filter="sweet">
+                    <div class="promo-badge">-25%</div>
+                    <i class="fas fa-heart"></i>
+                    <h3>Dia dos Namorados</h3>
+                    <p>Kit casal: 2 sobremesas + bombons + rosas</p>
+                    <span class="old-price">R$ 129,90</span>
+                    <span class="promo-price">R$ 97,40</span>
+                    <button class="btn-promo" data-filter="sweet">🍬 Ver Doces</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Depoimentos -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>O que dizem <span class="highlight">nossos clientes</span></h2>
+                <p>Histórias de quem já se encantou</p>
+            </div>
+            <div class="testimonials-slider" id="testimonialsSlider">
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-left"></i>
+                    <p>"Simplesmente maravilhoso! O bolo de morango é o melhor que já comi. Atendimento impecável e entrega super rápida."</p>
+                    <div class="client-info">
+                        <img src="https://piadasengracadas.com.br/wp-content/uploads/2023/08/fotos-engracadas-para-perfil-do-whatsapp6.jpg" alt="Cliente">
+                        <div>
+                            <h4>Ana Silva</h4>
+                            <div class="stars">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-left"></i>
+                    <p>"Encomendei para o aniversário da minha filha e foi um sucesso! Todos elogiaram a decoração e o sabor. Recomendo demais!"</p>
+                    <div class="client-info">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS0PHEb6-Oqp5cyjUL29pKmUiJdNtn0o6CuUw&s" alt="Cliente">
+                        <div>
+                            <h4>Carlos Mendes</h4>
+                            <div class="stars">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-left"></i>
+                    <p>"Os doces são verdadeiras obras de arte. Já provei as trufas e o cheesecake, ambos perfeitos. Nota 1000!"</p>
+                    <div class="client-info">
+                        <img src="https://i.pinimg.com/originals/78/2b/bf/782bbf4dd07e9768c8b8f6daa2433be0.jpg?nii=t" alt="Cliente">
+                        <div>
+                            <h4>Mariana Costa</h4>
+                            <div class="stars">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MISSÃO, VISÃO E VALORES -->
+    <section id="mvv" class="mvv">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nossa <span class="highlight">Essência</span></h2>
+                <p>O que nos move e inspira</p>
+            </div>
+            <div class="mvv-container">
+                <div class="mvv-card">
+                    <div class="mvv-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3>Missão</h3>
+                    <p>Encantar nossos clientes com doces artesanais de alta qualidade, transformando ingredientes selecionados em momentos de prazer e felicidade.</p>
+                </div>
+                <div class="mvv-card">
+                    <div class="mvv-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3>Visão</h3>
+                    <p>Ser reconhecida como a confeitaria de referência na região, aliando tradição, inovação e um atendimento acolhedor que faz cada cliente se sentir especial.</p>
+                </div>
+                <div class="mvv-card">
+                    <div class="mvv-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Valores</h3>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Paixão pelo que fazemos</li>
+                        <li><i class="fas fa-check-circle"></i> Qualidade em cada detalhe</li>
+                        <li><i class="fas fa-check-circle"></i> Respeito ao cliente</li>
+                        <li><i class="fas fa-check-circle"></i> Criatividade sem limites</li>
+                        <li><i class="fas fa-check-circle"></i> Sustentabilidade e ética</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Imagens da Doceria -->
+    <section id="doceria" class="doceria">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nosso <span class="highlight">Cantinho</span></h2>
+                <p>Conheça o ambiente da Sweet Cake</p>
+            </div>
+            <div class="doceria-grid">
+                <div class="doceria-item">
+                    <img src="https://images.adsttc.com/media/images/5e2f/3afe/3312/fd24/a900/024c/newsletter/DSC_0049-2.jpg?1580153566" alt="Fachada da confeitaria">
+                    <div class="doceria-overlay"><span>✨ Fachada Aconchegante</span></div>
+                </div>
+                <div class="doceria-item">
+                    <img src="https://servircomrequinte.francobachot.com.br/wp-content/uploads/2024/11/ART_DECO_FRANCO_BACHOT.jpg" alt="Interior da confeitaria">
+                    <div class="doceria-overlay"><span>🍰 Espaço Decorado</span></div>
+                </div>
+                <div class="doceria-item">
+                    <img src="https://massamadreblog.com.br/wp-content/uploads/2018/10/246472-x-dicas-para-montar-um-vitrine-de-padaria-atraente.jpg" alt="Vitrine de doces">
+                    <div class="doceria-overlay"><span>🎂 Vitrine dos Sonhos</span></div>
+                </div>
+                <div class="doceria-item">
+                    <img src="https://cptstatic.s3.amazonaws.com/imagens/enviadas/materias/materia5732/como-devem-ser-as-instalacoes-de-uma-cafeteria-cpt.jpg" alt="Área de atendimento">
+                    <div class="doceria-overlay"><span>💖 Atendimento Especial</span></div>
+                </div>
+                <div class="doceria-item">
+                    <img src="https://media.istockphoto.com/id/184153475/pt/foto/tentador-pastries-e-empadas.jpg?s=1024x1024&w=is&k=20&c=NKkyfoZt7JGz6XTaTFnZwS97YmP5SgbS8CiogPnqfzU=" alt="Doces na vitrine">
+                    <div class="doceria-overlay"><span>🍬 Tentações Diárias</span></div>
+                </div>
+                <div class="doceria-item">
+                    <img src="https://guiadacozinha.com.br/wp-content/uploads/2023/10/cafe-da-tarde.jpg" alt="Mesa posta">
+                    <div class="doceria-overlay"><span>☕ Café da Tarde Perfeito</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="faq">
+        <div class="container">
+            <div class="section-header">
+                <h2>Perguntas <span class="highlight">Frequentes</span></h2>
+                <p>Tire suas dúvidas</p>
+            </div>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>📦 Vocês entregam em toda a cidade?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Sim! Entregamos em todo o perímetro urbano. Consulte o prazo para sua região no momento do pedido.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>🎂 Posso personalizar meu bolo?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Com certeza! Aceitamos encomendas personalizadas com até 7 dias de antecedência. Escolha sabor, recheio e decoração.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>🍰 Vocês têm opções sem glúten?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Sim! Temos uma linha especial sem glúten e sem lactose. Consulte nosso cardápio adaptado.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>💳 Quais formas de pagamento?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Aceitamos cartões de crédito, débito, PIX e dinheiro. Parcelamos em até 3x sem juros.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Localização -->
+    <section id="location" class="location">
+        <div class="container">
+            <div class="section-header">
+                <h2>Venha nos <span class="highlight">visitar</span></h2>
+                <p>Um cantinho aconchegante esperando por você</p>
+            </div>
+            <div class="location-grid">
+                <div class="location-info">
+                    <div class="info-card">
+                        <i class="fas fa-map-marker-alt" style="color: #7AB2D3;"></i>
+                        <p>Rua dos Cravos, QD 13, LT 3A, Centro<br>CEP: 65930-000</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-phone-alt" style="color: #7AB2D3;"></i>
+                        <p>(99) 94380-4033</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-envelope" style="color: #7AB2D3;"></i>
+                        <p>sweetcakecoff@gmail.com</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-building" style="color: #7AB2D3;"></i>
+                        <p>CNPJ: 12.345.678/0001-90</p>
+                    </div>
+                </div>
+                <div class="location-map">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3983.864248660253!2d-43.17548292371414!3d-22.902449337272195!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x997f58a6a00e9d%3A0x3f251d65872f2d5!2sCentro%2C%20Rio%20de%20Janeiro%20-%20RJ!5e0!3m2!1spt-BR!2sbr!4v1697669012345!5m2!1spt-BR!2sbr" 
+                        width="100%" 
+                        height="300" 
+                        style="border:0; border-radius: 30px;" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                    <div class="hours-badge">
+                        <i class="fas fa-clock"></i> Terça a Domingo | 09h às 19h
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <i class="fas fa-envelope-open-text"></i>
+                <h3>Receba Novidades e Ofertas</h3>
+                <p>Cadastre-se e ganhe 10% OFF na primeira compra!</p>
+                <form id="newsletterForm" class="newsletter-form">
+                    <input type="email" placeholder="Seu melhor e-mail" required>
+                    <button type="submit">Assinar <i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="contact-card">
+                <div class="contact-info">
+                    <h3><i class="fas fa-comment-dots"></i> Fale com a gente</h3>
+                    <p>Envie sua mensagem, dúvida ou pedido especial. Respondemos com todo carinho!</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i> @sweetcakeconfeitaria</a>
+                        <a href="#"><i class="fab fa-whatsapp"></i> (99) 94380-4033</a>
+                        <a href="#"><i class="far fa-clock"></i> Atendimento: 10h às 18h</a>
+                    </div>
+                </div>
+                <form id="contactForm" class="contact-form">
+                    <input type="text" placeholder="Seu nome *" id="contactName" required>
+                    <input type="email" placeholder="Seu e-mail *" id="contactEmail" required>
+                    <textarea rows="4" placeholder="Sua mensagem..." id="contactMsg" required></textarea>
+                    <button type="submit" class="btn-primary">Enviar <i class="fas fa-paper-plane"></i></button>
+                    <p id="formFeedback" class="form-feedback"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- TRABALHE CONOSCO - REQUISIÇÃO DE PESSOAL                      -->
+    <!-- ============================================================ -->
+    <section id="career" class="career">
+        <div class="container">
+            <div class="section-header">
+                <h2>Requisição de <span class="highlight">Pessoal</span></h2>
+                <p>Preencha o formulário e faça parte do time Sweet Cake</p>
+            </div>
+            <div class="career-card">
+                <form id="careerForm" class="career-form" enctype="multipart/form-data">
+                    
+                    <!-- ====== REQUISITANTE (CAMPOS FIXOS) ====== -->
+                    <div class="form-section-title">
+                        <i class="fas fa-user"></i> REQUISITANTE <span style="font-size:0.7rem; color:#7AB2D3; margin-left:10px;"><i class="fas fa-lock"></i> Informações fixas</span>
+                    </div>
+                    <div class="form-row half">
+                        <div class="form-group">
+                            <label for="requisitanteNome">Nome do Requisitante <i class="fas fa-lock" style="color:#7AB2D3; font-size:0.7rem;"></i></label>
+                            <input type="text" id="requisitanteNome" value="Karla Daniely" readonly style="background:#f0f0f0; cursor:not-allowed; opacity:0.8;">
+                        </div>
+                        <div class="form-group">
+                            <label for="requisitanteCargo">Cargo <i class="fas fa-lock" style="color:#7AB2D3; font-size:0.7rem;"></i></label>
+                            <input type="text" id="requisitanteCargo" value="Gerente" readonly style="background:#f0f0f0; cursor:not-allowed; opacity:0.8;">
+                        </div>
+                    </div>
+                    <div class="form-row half">
+                        <div class="form-group">
+                            <label for="dataSolicitacao">Data da Solicitação <i class="fas fa-lock" style="color:#7AB2D3; font-size:0.7rem;"></i></label>
+                            <input type="date" id="dataSolicitacao" value="2026-06-16" readonly style="background:#f0f0f0; cursor:not-allowed; opacity:0.8;">
+                        </div>
+                        <div class="form-group">
+                            <label>&nbsp;</label>
+                            <div style="padding-top:6px; font-weight:500; color:var(--gray);">
+                                <i class="fas fa-calendar-alt" style="color:var(--blue-light);"></i> 
+                                Solicitação registrada
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ====== DADOS DA VAGA ====== -->
+                    <div class="form-section-title">
+                        <i class="fas fa-briefcase"></i> DADOS DA VAGA
+                    </div>
+                    <div class="form-row half">
+                        <div class="form-group">
+                            <label for="cargoVaga">Cargo *</label>
+                            <input type="text" id="cargoVaga" placeholder="Ex: Assistente Administrativo" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="numeroVagas">Nº de vagas *</label>
+                            <input type="number" id="numeroVagas" value="1" min="1" required>
+                        </div>
+                    </div>
+                    <div class="form-row half">
+                        <div class="form-group">
+                            <label for="superiorImediato">Superior Imediato *</label>
+                            <input type="text" id="superiorImediato" placeholder="Ex: Gerente Administrativo" required>
+                        </div>
+                        <div class="form-group">
+                            <label>&nbsp;</label>
+                            <div style="padding-top:6px; font-weight:500; color:var(--gray);">
+                                <i class="fas fa-user-tie" style="color:var(--blue-light);"></i> 
+                                Reporta-se diretamente
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ====== MOTIVO DA VAGA ====== -->
+                    <div class="form-section-title">
+                        <i class="fas fa-question-circle"></i> MOTIVO DA VAGA
+                    </div>
+                    <div class="checkbox-grid">
+                        <label class="checkbox-label"><input type="checkbox" value="aumento_funcionario"> Aumento de quadro – Funcionário</label>
+                        <label class="checkbox-label"><input type="checkbox" value="substituicao_demitido"> Substituição – Demitido</label>
+                        <label class="checkbox-label"><input type="checkbox" value="aumento_estagiario"> Aumento de quadro – Estagiário</label>
+                        <label class="checkbox-label"><input type="checkbox" value="substituicao_demissao"> Substituição – Demissão</label>
+                        <label class="checkbox-label"><input type="checkbox" value="substituicao_administrativo"> Substituição – Administrativo</label>
+                        <label class="checkbox-label"><input type="checkbox" value="administrativo"> Administrativo</label>
+                    </div>
+
+                    <!-- ====== JUSTIFICATIVA ====== -->
+                    <div class="form-section-title">
+                        <i class="fas fa-pencil-alt"></i> JUSTIFICATIVA
+                    </div>
+                    <div class="form-group">
+                        <textarea id="justificativa" rows="3" placeholder="Justificativa para a abertura da vaga" required></textarea>
+                    </div>
+
+                    <!-- ====== DESCRIÇÃO SUMÁRIA ====== -->
+                    <div class="form-section-title">
+                        <i class="fas fa-tasks"></i> DESCRIÇÃO SUMÁRIA DAS ATIVIDADES
+                    </div>
+                    <div class="form-group">
+                        <textarea id="descricaoAtividades" rows="3" placeholder="Descreva as principais atividades do cargo" required></textarea>
+                    </div>
+
+                    <!-- ====== REQUISITOS DA VAGA ====== -->
+                    <div class="form-section-title">
+                        <i class="fas fa-check-circle"></i> REQUISITOS DA VAGA
+                    </div>
+
+                    <div class="form-row half">
+                        <div class="form-group">
+                            <label>Sexo *</label>
+                            <div class="radio-group">
+                                <label class="radio-label"><input type="radio" name="sexo" value="Feminino"> Feminino</label>
+                                <label class="radio-label"><input type="radio" name="sexo" value="Masculino" checked> Masculino</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Disponibilidade de horários</label>
+                            <div class="radio-group">
+                                <label class="radio-label"><input type="radio" name="disponibilidade" value="Sim" checked> Sim</label>
+                                <label class="radio-label"><input type="radio" name="disponibilidade" value="Não"> Não</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row third">
+                        <div class="form-group">
+                            <label for="idadeMin">Idade Mínima</label>
+                            <input type="number" id="idadeMin" value="20" min="18">
+                        </div>
+                        <div class="form-group">
+                            <label for="idadeMax">Idade Máxima</label>
+                            <input type="number" id="idadeMax" value="50">
+                        </div>
+                        <div class="form-group">
+                            <label for="estadoCivil">Estado Civil</label>
+                            <input type="text" id="estadoCivil" placeholder="Ex: Solteiro(a)">
+                        </div>
+                    </div>
+
+                    <!-- ESCOLARIDADE -->
+                    <div class="form-group">
+                        <label>Escolaridade</label>
+                        <div class="checkbox-grid">
+                            <label class="checkbox-label"><input type="checkbox" value="medio_completo"> 2º grau completo</label>
+                            <label class="checkbox-label"><input type="checkbox" value="superior_cursando"> Superior Cursando</label>
+                            <label class="checkbox-label"><input type="checkbox" value="superior_completo"> Superior Completo</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="formacao">Formação (se Superior Completo)</label>
+                        <input type="text" id="formacao" placeholder="Ex: Administração, Ciências Contábeis...">
+                    </div>
+
+                    <div class="form-row half">
+                        <div class="form-group">
+                            <label>Carteira de Habilitação</label>
+                            <div class="radio-group">
+                                <label class="radio-label"><input type="radio" name="habilitacao" value="Sim"> Sim</label>
+                                <label class="radio-label"><input type="radio" name="habilitacao" value="Não" checked> Não</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="outrosRequisitos">Outros Requisitos</label>
+                            <input type="text" id="outrosRequisitos" placeholder="Ex: Conhecimento em Pacote Office">
+                        </div>
+                    </div>
+
+                    <!-- ====== CONHECIMENTO / EXPERIÊNCIA ====== -->
+                    <div class="form-section-title">
+                        <i class="fas fa-graduation-cap"></i> CONHECIMENTO / EXPERIÊNCIA
+                    </div>
+                    <div class="form-group">
+                        <textarea id="conhecimentoExperiencia" rows="3" placeholder="Conhecimentos e experiências necessários para a vaga"></textarea>
+                    </div>
+
+                    <!-- ====== ATITUDES DESEJÁVEIS ====== -->
+                    <div class="form-section-title">
+                        <i class="fas fa-smile"></i> ATITUDES DESEJÁVEIS
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="atitudesDesejaveis" placeholder="Atitudes desejáveis">
+                    </div>
+
+                    <!-- ====== DADOS DA VAGA (Remuneração / Horário) ====== -->
+                    <div class="form-section-title">
+                        <i class="fas fa-money-bill-wave"></i> DADOS DA VAGA
+                    </div>
+                    <div class="form-row half">
+                        <div class="form-group">
+                            <label for="remuneracaoInicial">Remuneração Inicial (R$) *</label>
+                            <input type="text" id="remuneracaoInicial" placeholder="Ex: 1.700,00" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="remuneracaoApos90">Remuneração após 90 dias (R$) *</label>
+                            <input type="text" id="remuneracaoApos90" placeholder="Ex: 2.000,00" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row half">
+                        <div class="form-group">
+                            <label for="diasSemana">Dias da semana *</label>
+                            <input type="text" id="diasSemana" placeholder="Ex: Segunda à sexta" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="horarioTrabalho">Horário de trabalho *</label>
+                            <input type="text" id="horarioTrabalho" placeholder="Ex: 08:00 às 17:00" required>
+                        </div>
+                    </div>
+
+                    <!-- ====== ASSINATURA ====== -->
+                    <div class="form-section-title">
+                        <i class="fas fa-pen"></i> ASSINATURA
+                    </div>
+                    <div class="form-row half">
+                        <div class="form-group">
+                            <label for="assinatura">Assinatura do Requisitante</label>
+                            <input type="text" id="assinatura" placeholder="Nome completo">
+                        </div>
+                        <div class="form-group">
+                            <label for="dataFinalSeletivo">Data Final Processo Seletivo</label>
+                            <input type="date" id="dataFinalSeletivo">
+                        </div>
+                    </div>
+
+                    <!-- ====== RESERVADO PARA RH ====== -->
+                    <div class="form-section-title" style="background: #e8f0fe; border-color: #7AB2D3;">
+                        <i class="fas fa-user-tie" style="color: #7AB2D3;"></i> RESERVADO PARA RH
+                    </div>
+
+                    <div class="form-row half">
+                        <div class="form-group">
+                            <label for="custoSelecao">Custo Seleção (R$)</label>
+                            <input type="text" id="custoSelecao" placeholder="0,00">
+                        </div>
+                        <div class="form-group">
+                            <label for="numEntrevistas">Número de entrevistas realizadas</label>
+                            <input type="number" id="numEntrevistas" value="0">
+                        </div>
+                    </div>
+
+                    <div class="form-row half">
+                        <div class="form-group">
+                            <label for="contratados">Contratado(s)</label>
+                            <input type="text" id="contratados" placeholder="Nomes">
+                        </div>
+                        <div class="form-group">
+                            <label for="dataAdmissao">Data de Admissão</label>
+                            <input type="date" id="dataAdmissao">
+                        </div>
+                    </div>
+
+                    <div class="form-row half">
+                        <div class="form-group">
+                            <label for="horasProcesso">Horas processo seletivo</label>
+                            <input type="text" id="horasProcesso" placeholder="Ex: 8h">
+                        </div>
+                        <div class="form-group">
+                            <label for="qtdCurriculos">Quantos currículos recebidos</label>
+                            <input type="number" id="qtdCurriculos" value="0">
+                        </div>
+                    </div>
+
+                    <div class="form-row half">
+                        <div class="form-group">
+                            <label for="qtdCandidatosAceitaram">Quantos candidatos aceitaram a proposta</label>
+                            <input type="number" id="qtdCandidatosAceitaram" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="contatosLigacoes">Contatos/ligações</label>
+                            <input type="text" id="contatosLigacoes" placeholder="Quantidade">
+                        </div>
+                    </div>
+
+                    <!-- ====== ANEXAR CURRÍCULO (PRINCIPAL) ====== -->
+                    <div class="form-section-title" style="background: #f0f7ff; border-color: var(--primary);">
+                        <i class="fas fa-paperclip" style="color: var(--primary);"></i> ANEXAR CURRÍCULO
+                    </div>
+                    <div class="form-group">
+                        <div class="file-upload-area" id="fileUploadArea">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Arraste seu currículo aqui ou clique para selecionar</p>
+                            <span class="file-types">Formatos: PDF, DOC, DOCX (max. 5MB)</span>
+                            <input type="file" id="curriculo" accept=".pdf,.doc,.docx" style="display:none;">
+                            <button type="button" class="btn-file-select" onclick="document.getElementById('curriculo').click()">
+                                <i class="fas fa-folder-open"></i> Selecionar Arquivo
+                            </button>
+                        </div>
+                        <div id="fileNameDisplay" style="display:none; padding:10px 16px; background:var(--blue-pale); border-radius:12px; margin-top:8px; font-weight:500; color:var(--blue-dark);">
+                            <i class="fas fa-file"></i> <span id="fileNameText">Nenhum arquivo selecionado</span>
+                        </div>
+                    </div>
+
+                    <!-- ====== OUTRA VAGA ====== -->
+                    <div class="form-section-title" style="background: #fef9f0; border-color: var(--primary);">
+                        <i class="fas fa-exchange-alt" style="color: var(--primary);"></i> OUTRA VAGA
+                    </div>
+                    <div class="form-group">
+                        <div class="checkbox-grid">
+                            <label class="checkbox-label" style="background: #fef9f0;">
+                                <input type="checkbox" id="outraVagaCheck">
+                                Desejo me candidatar para outra vaga
+                            </label>
+                        </div>
+                    </div>
+                    <div id="outraVagaFields" style="display:none;">
+                        <div class="form-group">
+                            <label for="outraVagaCargo">Qual cargo?</label>
+                            <input type="text" id="outraVagaCargo" placeholder="Ex: Auxiliar de Confeitaria, Atendente...">
+                        </div>
+                        <div class="form-group">
+                            <label for="outraVagaMotivo">Por que você se interessa por essa vaga?</label>
+                            <textarea id="outraVagaMotivo" rows="2" placeholder="Descreva seu interesse..."></textarea>
+                        </div>
+                        <!-- ANEXAR CURRÍCULO PARA OUTRA VAGA -->
+                        <div class="form-group" style="margin-top:10px;">
+                            <label>Anexar Currículo para esta vaga</label>
+                            <div class="file-upload-area" id="fileUploadAreaOutra" style="padding:25px 20px; background:#fef9f0;">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Arraste seu currículo aqui ou clique para selecionar</p>
+                                <span class="file-types">Formatos: PDF, DOC, DOCX (max. 5MB)</span>
+                                <input type="file" id="curriculoOutra" accept=".pdf,.doc,.docx" style="display:none;">
+                                <button type="button" class="btn-file-select" onclick="document.getElementById('curriculoOutra').click()">
+                                    <i class="fas fa-folder-open"></i> Selecionar Arquivo
+                                </button>
+                            </div>
+                            <div id="fileNameDisplayOutra" style="display:none; padding:10px 16px; background:var(--blue-pale); border-radius:12px; margin-top:8px; font-weight:500; color:var(--blue-dark);">
+                                <i class="fas fa-file"></i> <span id="fileNameTextOutra">Nenhum arquivo selecionado</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ====== BOTÃO ENVIAR ====== -->
+                    <button type="submit" class="btn-primary btn-submit">
+                        <i class="fas fa-paper-plane"></i> Enviar Requisição
+                    </button>
+                    <p id="careerFeedback" class="form-feedback"></p>
+
+                    <!-- ====== RODAPÉ DO FORMULÁRIO ====== -->
+                    <div class="form-footer">
+                        <p><i class="fas fa-copyright"></i> Modelo desenvolvido por Ivana Anselmo Souza Torres</p>
+                        <p>@ivana.cliquerh | @ivanasouzatortes | www.cliquerh.com</p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer class="footer">
+        <div class="wave-divider">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="wave-fill"></path>
+            </svg>
+        </div>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-candy-cane"></i>
+                    <span>Sweet Cake Confeitaria</span>
+                    <p>Doces que transformam momentos em celebrações.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Navegação</h4>
+                    <ul>
+                        <li><a href="#home">Início</a></li>
+                        <li><a href="#about">Sobre</a></li>
+                        <li><a href="#products">Produtos</a></li>
+                        <li><a href="#promotions">Promoções</a></li>
+                        <li><a href="#testimonials">Depoimentos</a></li>
+                        <li><a href="#mvv">Missão/VV</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contato</h4>
+                    <p><i class="fas fa-phone"></i> (99) 94380-4033</p>
+                    <p><i class="fas fa-envelope"></i> sweetcakecoff@gmail.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Sweet Cake Confeitaria - CNPJ 12.345.678/0001-90 - Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast de notificação -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
